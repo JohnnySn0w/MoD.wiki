@@ -1,4 +1,4 @@
-# Base Reqs
+## Base Reqs
 1. Make sure you have Git setup with GitHub.
 2. Clone the repo to your local machine
 (optional) setup an ssh key or other verification method with GitHub so your commits are nice n secure.
