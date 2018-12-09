@@ -1,2 +1,1 @@
-Welcome to the MoD wiki!
-Setup is here
+# Welcome to the MoD wiki!
