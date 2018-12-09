@@ -1,5 +1,5 @@
 # Initial Setup
-1. Make sure you have Git setup.
+1. Make sure you have Git setup with GitHub.
 2. Clone the repo to your local machine
 ## Vagrant Setup
 *Vagrant is a virtual machine provisioner that makes setup of a homogenous dev environment trivial for us.*
