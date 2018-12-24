@@ -11,3 +11,9 @@
 ## Inside Vagrant
 1. run `make dependencies`. This installs the node packages for everything.
 2. run `make setDynamo`. This runs the serverless (cool word for a thing) dynamo instance. 
+
+## Make your part of the bot
+1. You'll need to have access to what Discord calls an Application. You can make one [here](https://discordapp.com/developers/applications/).
+2. Once you've done that, go into the application, and then the Bot section. Look for a Token. Grab that and stick it in the `key` variable in `./MoD/DiscordBot/loginCode.js`
+3. Send the server owner this link: `https://discordapp.com/oauth2/authorize?&client_id=CLIENTID&scope=bot&permissions=469838848`
+but replace the `CLIENTID` section with the Client ID of your bot, which should be in General Information in Settings for the application.
