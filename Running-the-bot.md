@@ -12,3 +12,5 @@ It should look something like this:
 [nodemon] watching: *.*
 [nodemon] starting `node ./DiscordBot/index.js`
 ```
+
+At this point, you are done with setup, and ready to develop or simply host.
