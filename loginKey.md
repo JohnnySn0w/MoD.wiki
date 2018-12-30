@@ -1,3 +1,5 @@
+C&P this file and add your key to it. Goes into `./DiscordBot`
+
 ```
 /*
 The purpose of this file is to hold the authentication string for your instance of the bot
