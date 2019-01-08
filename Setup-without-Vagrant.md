@@ -2,4 +2,7 @@
 1. `yarn global add nodemon`
 2. `yarn global add serverless`
 
-and it should work from there
+# Install packages
+`yarn` in the root repo folder
+
+and it might work fine from there
