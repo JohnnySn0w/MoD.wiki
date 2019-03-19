@@ -10,7 +10,7 @@
 4. You can now `vagrant ssh` into the vm. This should drop you into the `/vagrant` folder in the machine, where the project is. ***Anything you do in this folder will be replicated on the host machine***, as it is a **shared folder**.
 ## Inside Vagrant
 1. run `make dependencies`. This installs the node packages for everything.
-2. run `make setDynamo`. This creates the Serverless (cool word for a thing) dynamo instance. 
+2. run `make dynamoSetup`. This creates the Serverless (cool word for a thing) dynamo instance. You should only need to run this target the one time ever, unless you delete the project's folder.
 
 ## Make your part of the bot
 1. You'll need to have access to what Discord calls an Application. You can make one [here](https://discordapp.com/developers/applications/).
