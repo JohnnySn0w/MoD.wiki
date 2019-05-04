@@ -8,9 +8,12 @@
 2. From *inside the repo*, on your terminal, type `vagrant up`. This will run the vagrantfile, installing and setting up the vm. This will take a while, like probably 10-15 minutes, and doesn't always look like it's doing something.
 3. This will leave some residual changes in the vm, so `vagrant reload` to restart the vm.
 4. You can now `vagrant ssh` into the vm. This should drop you into the `/vagrant` folder in the machine, where the project is. ***Anything you do in this folder will be replicated on the host machine***, as it is a **shared folder**.
-## Inside Vagrant (or outside if you're in a osx/linux environment)
+## Inside Vagrant
+*You can also run these outside if you're in a osx/linux environment*
 1. run `make dependencies`. This installs the node packages for everything.
-2. run `make dynamoSetup`. This creates the Serverless (cool word for a thing) dynamo instance. You should only need to run this target the one time ever, unless you delete the project's folder.
+2. run `make dynamoSetup`. This creates the Serverless dynamo instance. You should only need to run this target the once, unless you delete the project's folder.
+
+***If you need to update your tables, you can use `sls dynamodb seed` for that.***
 
 ## Make your part of the bot
 1. You'll need to have access to what Discord calls an Application. You can make one [here](https://discordapp.com/developers/applications/).
