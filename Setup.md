@@ -13,7 +13,7 @@
 1. run `make dependencies`. This installs the node packages for everything.
 2. run `make dynamoSetup`. This creates the Serverless dynamo instance. You should only need to run this target the once, unless you delete the project's folder.
 
-***If you need to update your tables, you can use `sls dynamodb seed` for that.***
+***If you need to update your tables, you can use `sls dynamodb seed --seed=mainTables` for that.***
 
 ## Make your part of the bot
 1. You'll need to have access to what Discord calls an Application. You can make one [here](https://discordapp.com/developers/applications/).
