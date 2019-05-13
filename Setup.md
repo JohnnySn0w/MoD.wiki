@@ -1,6 +1,6 @@
 ## Base Reqs
 1. Have the repo on your system
-2. either yarn or vagrant
+2. setup [with vagrant](https://github.com/JohnnySn0w/MoD/wiki/Setup-with-Vagrant) or [without](https://github.com/JohnnySn0w/MoD/wiki/Setup-without-Vagrant) 
 
 ## Make your part of the bot
 1. You'll need to have access to what Discord calls an Application. You can make one [here](https://discordapp.com/developers/applications/).
