@@ -1,4 +1,4 @@
-Once you have everything done in [Getting Started](https://github.com/JohnnySn0w/MoD/wiki/getting-started) you can type `yarn start` in the root directory, either in or outside of a VM (depending on your setup) and the Nodemon client will start, which auto-reloads the bot on code change, so you can test changes to commands without manually restarting the node server.
+Once you have everything done in [Getting Started](https://github.com/JohnnySn0w/MoD/wiki/getting-started) you can type `yarn start` in the root directory, either in or outside of a VM (depending on your setup) and the Nodemon client will start, which auto-reloads the bot on code change, so you can test changes without manually restarting the node server.
 
 It should look something like this:
 ```
