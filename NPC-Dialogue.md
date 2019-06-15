@@ -76,7 +76,7 @@ It is also worth noting that terminal states do *not* have any `"prompts"`. This
 
 
 ```JSON
-"2": {
+            "2": {
                 "reply": "\"Oh wow!!! Thank you so much!!\"\n\nThe old man puts the ALEVE in his pocket...",
                 "prompts": [
                     {
@@ -129,209 +129,15 @@ It is also worth noting that terminal states do *not* have any `"prompts"`. This
 
 ## So how do intermediates work?
 
-Intermediates do not use `"priority"`, and will always need to have at least one state that they trigger, otherwise it's awkward to the user (although maybe you want that). Also of note 
+Intermediates do not use `"priority"`, and it's recommended to have at least one state that they allow selection of, otherwise it's awkward to the user (although maybe you want that).
 
-However, just like intros and terminals, they may have `"reqs"` and/or `"flags"` associated with them.
+Something of interest, state 2 has a `"flags"` property. This property can be associated with any of the 3 states, just as `"reqs"` may be. Where `"reqs"` allows for the roping-off/unlocking of content, `"flags"` allows you to change values while still in dialogue. Here a user's key-item used flag is set to true. This change allows the user to access the secondary set of dialogue options, and by using `"reqs"` elsewhere in the dialogues, we can reflect a permanent change in relation ship between player and NPC.
 
+## Quests and NPCs: Bread and Butter
 
+In the previous section, we touched on `"flags"` and `"reqs"` as fields that can be linked, and affect eachother within a single NPC interaction. This can be thought of as the foundation of a questing system, in combination with having key items that act as flags for quest states.
 
-```JSON
-[
-    {
-        "name": "Old Man",
-        "id": "1",
-        "emoji": "older_man",
-        "description": "There's an old man here, he's bent over and seems to be upset about something...",
-        "intros": {
-            "0": {
-                "priority": "1",
-                "reply": "\"Hello! I'm so old!\"",
-                "prompts": [
-                    {
-                        "prompt": "Ask how he is",
-                        "progression":{
-                            "intermediates": "0"
-                        }
-                    }, 
-                    {
-                        "prompt": "Ask where you are",
-                        "progression":{
-                            "intermediates": "1"
-                        }
-                    },
-                    {
-                        "prompt": "Say Goodbye", 
-                        "progression":{
-                            "terminals": "0"
-                        }
-                    }
-                ]
-            },
-            "1": {
-                "priority": "2",
-                "reply": "\"Hi there!!! I hope I feel better soon!!\"",
-                "prompts": [
-                    {
-                        "prompt": "Ask how he is",
-                        "progression":{
-                            "intermediates": "3"
-                        }
-                    },
-                    {
-                        "prompt": "Ask where you are",
-                        "progression":{
-                            "intermediates": "4"
-                        }
-                    },
-                    {
-                        "prompt": "Say Goodbye", 
-                        "progression":{
-                            "terminals": "1"
-                        }
-                    }
-                ],
-                "reqs": [
-                    "this.state.player.inventory.keys[6].used === true"
-                ]
-            }
-        },
-        "intermediates": {
-            "0": {
-                "reply": "\"My back hurts because I'm so OLD!\"",
-                "prompts": [
-                    {
-                        "prompt": "Ask where you are",
-                        "progression":{
-                            "intermediates": "1"
-                        }
-                    },
-                    {
-                        "prompt": "Offer him some ALEVE",
-                        "progression":{
-                            "intermediates": "2"
-                        },
-                        "reqs": [
-                            "this.state.player.inventory.keys[6].used === false"
-                        ]
-                    },
-                    {
-                        "prompt": "Say Goodbye", 
-                        "progression":{
-                            "terminals": "0"
-                        }
-                    }
-                ]
-            },
-            "1": {
-                "reply": "\"I don't know! I'm old.\"",
-                "prompts": [
-                    {
-                        "prompt": "Ask how he is", 
-                        "progression":{
-                            "intermediates": "0"
-                        }
-                    },
-                    {
-                        "prompt": "Offer him some ALEVE",
-                        "progression":{
-                            "intermediates": "2"
-                        },
-                        "reqs": [
-                            "this.state.player.inventory.keys[6].used === false"
-                        ]
-                    },
-                    {
-                        "prompt": "Say Goodbye", 
-                        "progression":{
-                            "terminals": "0"
-                        }
-                    }
-                ]
-            },
-            "2": {
-                "reply": "\"Oh wow!!! Thank you so much!!\"\n\nThe old man puts the ALEVE in his pocket...",
-                "prompts": [
-                    {
-                        "prompt": "Ask how he is",
-                        "progression":{
-                            "intermediates": "3"
-                        }
-                    },
-                    {
-                        "prompt": "Ask where you are",
-                        "progression":{
-                            "intermediates": "4"
-                        }
-                    },
-                    {
-                        "prompt": "Say Goodbye", 
-                        "progression":{
-                            "terminals": "1"
-                        }
-                    }
-                ],
-                "flags": [
-                    { 
-                        "property": "this.state.player.inventory.keys[6].used = true"
-                    }
-                ]
-            },
-            "3" : {
-                "reply": "\"My back feels better already!!!\"\n\n...You don't mention that the ALEVE is still in his pocket...",
-                "prompts": [
-                    {
-                        "prompt": "Ask where you are",
-                        "progression":{
-                            "intermediates": "4"
-                        }
-                    },
-                    {
-                        "prompt": "Say Goodbye", 
-                        "progression":{
-                            "terminals": "1"
-                        },
-                        "reqs": [
-                            "this.state.player.inventory.keys[6].used"
-                        ]
-                    }
-                ]
-            },
-            "4" : {
-                "reply": "\"We're in a village square you silly goose!!!\"",
-                "prompts": [
-                    {
-                        "prompt": "Ask how he is", 
-                        "progression":{
-                            "intermediates": "3"
-                        }
-                    },
-                    {
-                        "prompt": "Say Goodbye", 
-                        "progression":{
-                            "terminals": "1"
-                        },
-                        "reqs": [
-                            "this.state.player.inventory.keys[6].used"
-                        ]
-                    }
-                ]
-            }
-        },
-        "terminals": {
-            "0": {
-                "priority": "1",
-                "reply": "\"See ya later!\""
-            },
-            "1": {
-                "priority": "2",
-                "reply": "\"Goodbye! Thanks again for the ALEVE!\"",
-                "reqs": [
-                    "this.state.player.inventory.keys[6].used"
-                ]
-            }
-        }
-    }
-] 
-```
+### Advanced `"flags"` and `"reqs"`
 
+The two conditional 
 
