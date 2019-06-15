@@ -71,8 +71,67 @@ There are 3 types of dialogues:
 Above we see a snippet of the Old Man's structure: his intro options.
 There are 2 of them, labelled `"0"` and `"1"`. Note that only the second intro has a `"reqs"` field (short for requirements). This means that the other field is implicitly the default. If you note the priority fields, a higher integer will result in higher priority, so the highest priority option will be the one used, but in cases like this one, only if a player first meets the `"reqs"` for it.
 
+It is also worth noting that terminal states do *not* have any `"prompts"`. This is naturally due to their nature as endpoints in a conversation. 
 
-## So how do intros and terminals work?
+
+
+```JSON
+"2": {
+                "reply": "\"Oh wow!!! Thank you so much!!\"\n\nThe old man puts the ALEVE in his pocket...",
+                "prompts": [
+                    {
+                        "prompt": "Ask how he is",
+                        "progression":{
+                            "intermediates": "3"
+                        }
+                    },
+                    {
+                        "prompt": "Ask where you are",
+                        "progression":{
+                            "intermediates": "4"
+                        }
+                    },
+                    {
+                        "prompt": "Say Goodbye", 
+                        "progression":{
+                            "terminals": "1"
+                        }
+                    }
+                ],
+                "flags": [
+                    { 
+                        "property": "this.state.player.inventory.keys[6].used = true"
+                    }
+                ]
+            },
+            "3" : {
+                "reply": "\"My back feels better already!!!\"\n\n...You don't mention that the ALEVE is still in his pocket...",
+                "prompts": [
+                    {
+                        "prompt": "Ask where you are",
+                        "progression":{
+                            "intermediates": "4"
+                        }
+                    },
+                    {
+                        "prompt": "Say Goodbye", 
+                        "progression":{
+                            "terminals": "1"
+                        },
+                        "reqs": [
+                            "this.state.player.inventory.keys[6].used"
+                        ]
+                    }
+                ]
+            },
+```
+
+
+## So how do intermediates work?
+
+Intermediates do not use `"priority"`, and will always need to have at least one state that they trigger, otherwise it's awkward to the user (although maybe you want that). Also of note 
+
+However, just like intros and terminals, they may have `"reqs"` and/or `"flags"` associated with them.
 
 
 
