@@ -1,18 +1,26 @@
 # NPC Dialogue tutorial
 So NPCs have a couple of neat things going on, although their structure might feel confusing at first, it's not hard to grock. It's also very crucial, for anyone looking to host their own game module, to understand how this system funcitons.
 
-For the rest of this explanation, we'll use this Old Man json object file (see attached) as our well fleshed example.
+For the rest of this explanation, we'll use the Old Man – who is the first NPC in the demo's json object file – as our well fleshed example.
 
 ### The first thing to understand is that the NPC dialog is based on the general theory of a state machine.
 
-There are 3 types of dialogues:
+There are 3 types of dialogue states:
 
-- **intros** –(start state)– The only allowable dialogue options for npc talk initiation, and the player cannot return to them without restarting npc dialogue completely. They have a priority field to determine which is shown if a player meets requirements for multiple ones.
+- **intros** –(start state)– The only allowable dialogue options for NPC talk initiation, and the player cannot return to them without restarting npc dialogue completely. They have a priority field to determine which is shown if a player meets requirements for multiple ones.
 - **intermediates** –(transitional-type state)– Reachable at any point in a conversation, assuming requirements and proper dialogue tree traversal. Of the 3 types, they do not use a priority field, as the choice is determined by the user manually.
-- **terminals** –(end state)– Sent when a player chooses a terminal option of dialogue, or universally sent when the player uses the leave subcommand. The specific terminal option is automatically determined similar to the intros, although it is possible to call a specific terminal in dialogue.
+- **terminals** –(end state)– Sent when a player chooses a terminal option of dialogue, or universally sent when the player uses the `leave` subcommand. The specific terminal option is automatically determined similar to the intros, although it is possible to call a specific terminal in dialogue.
+
+NPC conversations begin at a start state, can meander through as many intermediate states as desired, and absolutely end once a terminal state is hit. Much like a theoretical state machine, the current state is dictated by input. User input is the main pathway, and sometimes some other optional parameters are used in tandem.
 
 ## So how do intros and terminals work?
 
+Below we see a snippet of the Old Man's structure: his **intro** options.
+There are 2 of them, labelled `"0"` and `"1"`. Note that only the second intro has a `"reqs"` field (short for requirements). This means that the other field is implicitly the default. If you note the priority fields, a higher integer will result in higher priority, so the highest priority option will be the one used, but in cases like this one, only if a player first meets the `"reqs"` for it.
+
+It is also worth noting that **terminal** states do *not* have any `"prompts"`. This is naturally due to their nature as endpoints in a conversation. 
+
+###### *Some of Old Man's intro states*
 ```JSON
 "0": {
                 "priority": "1",
@@ -67,14 +75,14 @@ There are 3 types of dialogues:
             }
         },
 ```
+___
 
-Above we see a snippet of the Old Man's structure: his intro options.
-There are 2 of them, labelled `"0"` and `"1"`. Note that only the second intro has a `"reqs"` field (short for requirements). This means that the other field is implicitly the default. If you note the priority fields, a higher integer will result in higher priority, so the highest priority option will be the one used, but in cases like this one, only if a player first meets the `"reqs"` for it.
+## So how do intermediates work?
 
-It is also worth noting that terminal states do *not* have any `"prompts"`. This is naturally due to their nature as endpoints in a conversation. 
+Intermediates do not use `"priority"`, and it's recommended to have at least one state that they allow selection of, otherwise it's awkward to the user (although maybe you want that).
 
-
-
+Something of interest, state 2 has a `"flags"` property. This property can be associated with any of the 3 states, just as `"reqs"` may be. Where `"reqs"` allows for the roping-off/unlocking of content, `"flags"` allows you to change values while still in dialogue. Here a user's key-item used flag is set to true. This change allows the user to access the secondary set of dialogue options, and by using `"reqs"` elsewhere in the dialogues, we can reflect a permanent change in relation ship between player and NPC.
+###### *Some of Old Man's intermediate states*
 ```JSON
             "2": {
                 "reply": "\"Oh wow!!! Thank you so much!!\"\n\nThe old man puts the ALEVE in his pocket...",
@@ -126,12 +134,8 @@ It is also worth noting that terminal states do *not* have any `"prompts"`. This
             },
 ```
 
+___
 
-## So how do intermediates work?
-
-Intermediates do not use `"priority"`, and it's recommended to have at least one state that they allow selection of, otherwise it's awkward to the user (although maybe you want that).
-
-Something of interest, state 2 has a `"flags"` property. This property can be associated with any of the 3 states, just as `"reqs"` may be. Where `"reqs"` allows for the roping-off/unlocking of content, `"flags"` allows you to change values while still in dialogue. Here a user's key-item used flag is set to true. This change allows the user to access the secondary set of dialogue options, and by using `"reqs"` elsewhere in the dialogues, we can reflect a permanent change in relation ship between player and NPC.
 
 ## Quests and NPCs: Bread and Butter
 
