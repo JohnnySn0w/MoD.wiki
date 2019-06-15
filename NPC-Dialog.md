@@ -201,3 +201,9 @@ For the rest of this explanation, we'll use this Old Man json object as our well
     }
 ] 
 ```
+
+# The first thing to understand is that the NPC dialog is based on the general theory of a state machine. There are 3 types of dialogues:
+
+- intros – the only allowable dialogue options for npc talk initiation, and the player cannot return to them without restarting npc dialogue completely. They have a priority field to determine which is shown if a player meets requirements for multiple ones.
+- intermediates – reachable at any point in a conversation, assuming requirements and proper dialogue tree traversal
+- terminals – sent when a player chooses a terminal option of dialogue, or universally sent when the player uses the leave subcommand
