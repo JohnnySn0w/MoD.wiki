@@ -1,7 +1,75 @@
 # NPC Dialogue tutorial
-So NPCs have a couple of neat things going on, although their structure might feel confusing at first, it's not hard to grock.
+So NPCs have a couple of neat things going on, although their structure might feel confusing at first, it's not hard to grock. It's also very crucial, for anyone looking to host their own game module, to understand how this system funcitons.
 
-For the rest of this explanation, we'll use this Old Man json object as our well fleshed example:
+For the rest of this explanation, we'll use this Old Man json object file (see attached) as our well fleshed example.
+
+### The first thing to understand is that the NPC dialog is based on the general theory of a state machine.
+
+There are 3 types of dialogues:
+
+- **intros** –(start state)– The only allowable dialogue options for npc talk initiation, and the player cannot return to them without restarting npc dialogue completely. They have a priority field to determine which is shown if a player meets requirements for multiple ones.
+- **intermediates** –(transitional-type state)– Reachable at any point in a conversation, assuming requirements and proper dialogue tree traversal. Of the 3 types, they do not use a priority field, as the choice is determined by the user manually.
+- **terminals** –(end state)– Sent when a player chooses a terminal option of dialogue, or universally sent when the player uses the leave subcommand. The specific terminal option is automatically determined similar to the intros, although it is possible to call a specific terminal in dialogue.
+
+## So how do intros and terminals work?
+
+```JSON
+"0": {
+                "priority": "1",
+                "reply": "\"Hello! I'm so old!\"",
+                "prompts": [
+                    {
+                        "prompt": "Ask how he is",
+                        "progression":{
+                            "intermediates": "0"
+                        }
+                    }, 
+                    {
+                        "prompt": "Ask where you are",
+                        "progression":{
+                            "intermediates": "1"
+                        }
+                    },
+                    {
+                        "prompt": "Say Goodbye", 
+                        "progression":{
+                            "terminals": "0"
+                        }
+                    }
+                ]
+            },
+            "1": {
+                "priority": "2",
+                "reply": "\"Hi there!!! I hope I feel better soon!!\"",
+                "prompts": [
+                    {
+                        "prompt": "Ask how he is",
+                        "progression":{
+                            "intermediates": "3"
+                        }
+                    },
+                    {
+                        "prompt": "Ask where you are",
+                        "progression":{
+                            "intermediates": "4"
+                        }
+                    },
+                    {
+                        "prompt": "Say Goodbye", 
+                        "progression":{
+                            "terminals": "1"
+                        }
+                    }
+                ],
+                "reqs": [
+                    "this.state.player.inventory.keys[6].used === true"
+                ]
+            }
+        },
+```
+
+Above we see a snippet of the Old Man's structure: his intro options.
+There are 2 of them, labelled `"0"` and `"1"`. Note that only the second intro has a `"reqs"` field (short for requirements). This means that the other field is considered default. If you note the priority fields, a higher integer will result in higher priority, so the highest priority option will be the one used.
 
 ```JSON
 [
@@ -202,8 +270,4 @@ For the rest of this explanation, we'll use this Old Man json object as our well
 ] 
 ```
 
-# The first thing to understand is that the NPC dialog is based on the general theory of a state machine. There are 3 types of dialogues:
 
-- intros – the only allowable dialogue options for npc talk initiation, and the player cannot return to them without restarting npc dialogue completely. They have a priority field to determine which is shown if a player meets requirements for multiple ones.
-- intermediates – reachable at any point in a conversation, assuming requirements and proper dialogue tree traversal
-- terminals – sent when a player chooses a terminal option of dialogue, or universally sent when the player uses the leave subcommand
