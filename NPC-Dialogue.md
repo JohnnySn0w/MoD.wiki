@@ -1,7 +1,7 @@
 # NPC Dialogue tutorial
-So NPCs have a couple of neat things going on, although their structure might feel confusing at first, it's not hard to grock. It's also very crucial, for anyone looking to host their own game module, to understand how this system funcitons.
+So NPCs have a couple of neat things going on, although their structure might feel confusing at first, it's not hard to grock. It's also very crucial, for anyone looking to host their own game module, to understand how this system functions.
 
-For the rest of this explanation, we'll use the Old Man – who is the first NPC in the demo's json object file – as our well fleshed example.
+For the rest of this explanation, we'll use the Old Man – who is the first NPC in the demo's `entities.json` file – as our well fleshed example.
 
 ### The first thing to understand is that the NPC dialog is based on the general theory of a state machine.
 
@@ -13,7 +13,7 @@ There are 3 types of dialogue states:
 
 NPC conversations begin at a start state, can meander through as many intermediate states as desired, and absolutely end once a terminal state is hit. Much like a theoretical state machine, the current state is dictated by input. User input is the main pathway, and sometimes some other optional parameters are used in tandem.
 
-## So how do intros and terminals work?
+## How do intros and terminals work?
 
 Below we see a snippet of the Old Man's structure: his **intro** options.
 There are 2 of them, labelled `"0"` and `"1"`. Note that only the second intro has a `"reqs"` field (short for requirements). This means that the other field is implicitly the default. If you note the priority fields, a higher integer will result in higher priority, so the highest priority option will be the one used, but in cases like this one, only if a player first meets the `"reqs"` for it.
@@ -77,11 +77,11 @@ It is also worth noting that **terminal** states do *not* have any `"prompts"`. 
 ```
 ___
 
-## So how do intermediates work?
+## So, then, how do intermediates work?
 
-Intermediates do not use `"priority"`, and it's recommended to have at least one state that they allow selection of, otherwise it's awkward to the user (although maybe you want that).
+Intermediates do not use `"priority"`, and it's recommended to have at least one state that they allow selection of, otherwise it's awkward to the user (although maybe you want that). 
 
-Something of interest, state 2 has a `"flags"` property. This property can be associated with any of the 3 states, just as `"reqs"` may be. Where `"reqs"` allows for the roping-off/unlocking of content, `"flags"` allows you to change values while still in dialogue. Here a user's key-item used flag is set to true. This change allows the user to access the secondary set of dialogue options, and by using `"reqs"` elsewhere in the dialogues, we can reflect a permanent change in relation ship between player and NPC.
+Something of interest, state 2 has a `"flags"` property. This property can be associated with any of the 3 states, just as `"reqs"` may be. Where `"reqs"` allows for the roping-off/unlocking of content, `"flags"` allows you to change values while still in dialogue. Here a user's key-item `used` flag is set to true. This change allows the user to access the secondary set of dialogue options, and by using `"reqs"` elsewhere in the dialogues, we can reflect a permanent change in relation ship between player and NPC.
 ###### *Some of Old Man's intermediate states*
 ```JSON
             "2": {
@@ -139,9 +139,12 @@ ___
 
 ## Quests and NPCs: Bread and Butter
 
-In the previous section, we touched on `"flags"` and `"reqs"` as fields that can be linked, and affect eachother within a single NPC interaction. This can be thought of as the foundation of a questing system, in combination with having key items that act as flags for quest states.
+In the previous section, we touched on `"flags"` and `"reqs"` as fields that can be linked, and affect each other within a single NPC interaction. This can be thought of as the foundation of a questing system, in combination with having key items that act as flags for quest states.
 
 ### Advanced `"flags"` and `"reqs"`
 
-The two conditional 
+In both cases, an array is iterated through, and this means we can have multiple `"flags"` and `"reqs"` per dialogue state.
+
+- `"flags"` – expressions that change key item values on the fly, as well as other options. It is a sorted array of objects, and each object's inner string is executed by an `eval`. What this means is you can use it to set variable values dynamically, and even make database changes mid dialogue.
+- `"reqs"` – similar, but different to `"flags"`, in that while all of the reqs are also sent through `eval` for execution, this field is not meant to change variables, but rather to check them. The req strings are treated as conditionals and executed for truthiness. If any single `req` evaluates to a falsy value, then a player will be barred from that dialogue state.
 
