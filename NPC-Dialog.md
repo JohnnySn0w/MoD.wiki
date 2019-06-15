@@ -69,7 +69,12 @@ There are 3 types of dialogues:
 ```
 
 Above we see a snippet of the Old Man's structure: his intro options.
-There are 2 of them, labelled `"0"` and `"1"`. Note that only the second intro has a `"reqs"` field (short for requirements). This means that the other field is considered default. If you note the priority fields, a higher integer will result in higher priority, so the highest priority option will be the one used.
+There are 2 of them, labelled `"0"` and `"1"`. Note that only the second intro has a `"reqs"` field (short for requirements). This means that the other field is implicitly the default. If you note the priority fields, a higher integer will result in higher priority, so the highest priority option will be the one used, but in cases like this one, only if a player first meets the `"reqs"` for it.
+
+
+## So how do intros and terminals work?
+
+
 
 ```JSON
 [
