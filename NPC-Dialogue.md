@@ -81,7 +81,7 @@ ___
 
 Intermediates do not use `"priority"`, and it's recommended to have at least one state that they allow selection of, otherwise it's awkward to the user (although maybe you want that). 
 
-Something of interest, state 2 has a `"flags"` property. This property can be associated with any of the 3 states, just as `"reqs"` may be. Where `"reqs"` allows for the roping-off/unlocking of content, `"flags"` allows you to change values while still in dialogue. Here a user's key-item `used` flag is set to true. This change allows the user to access the secondary set of dialogue options, and by using `"reqs"` elsewhere in the dialogues, we can reflect a permanent change in relation ship between player and NPC.
+Something of interest, state `"2"` has a `"flags"` property. This property can be associated with any of the 3 states, just as `"reqs"` may be. Where `"reqs"` allows for the roping-off/unlocking of content, `"flags"` allows you to change values while still in dialogue. Here a user's key-item `used` flag is set to true. This change allows the user to access the secondary set of dialogue options, and by using `"reqs"` elsewhere in the dialogues, we can reflect a permanent change in relation ship between player and NPC.
 ###### *Some of Old Man's intermediate states*
 ```JSON
             "2": {
@@ -145,6 +145,6 @@ In the previous section, we touched on `"flags"` and `"reqs"` as fields that can
 
 In both cases, an array is iterated through, and this means we can have multiple `"flags"` and `"reqs"` per dialogue state.
 
-- `"flags"` – expressions that change key item values on the fly, as well as other options. It is a sorted array of objects, and each object's inner string is executed by an `eval`. What this means is you can use it to set variable values dynamically, and even make database changes mid dialogue.
-- `"reqs"` – similar, but different to `"flags"`, in that while all of the reqs are also sent through `eval` for execution, this field is not meant to change variables, but rather to check them. The req strings are treated as conditionals and executed for truthiness. If any single `req` evaluates to a falsy value, then a player will be barred from that dialogue state.
+- `"flags"` – expressions that change key item values on the fly, as well as other options. It is a sorted array of objects, and each object's inner string is executed by an `eval`. What this means is you can use it to set variable values (players or otherwise) dynamically, and even make database changes mid dialogue.
+- `"reqs"` – similar, but different to `"flags"`, in that while all of the items in `"reqs"` are also sent through `eval` for execution, this array is not meant to change variables, but rather to check them. The req strings are treated as conditionals and executed for truthiness. If any single `req` evaluates to a falsy value, then a player will be barred from that dialogue state.
 
