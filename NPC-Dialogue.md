@@ -1,4 +1,4 @@
-So NPCs have a couple of neat things going on, although their structure might feel confusing at first, it's not hard to grock. It's also very crucial, for anyone looking to host their own game module, to understand how this system functions.
+So NPCs have a couple of neat things going on, although their structure might feel confusing at first, it's not hard to grok. It's also very crucial, for anyone looking to host their own game module, to understand how this system functions.
 
 For the rest of this explanation, we'll use the Old Man – who is the first NPC in the demo's `entities.json` file – as our well fleshed example.
 
